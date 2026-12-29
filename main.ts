@@ -49,7 +49,8 @@ for (let i = 1; i < ids.length; i += 1) {
   if (gap % 2n === 1n) risingGaps += 1;
 }
 
-// Seal mixes each id's low digits with its slot, seeded by the day.
+// Seal mixes each id's low digits with its slot, seeded by the day,
+// so a swapped or repeated link changes the printed summary.
 let seal = 29n;
 ids.forEach((id, slot) => {
   seal = (seal * 31n + (id % 1000003n) + BigInt(slot + 1) * 17n) % 900001n;
